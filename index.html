@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kashi IT - AI Tactical Terminal</title>
+    <!-- यह लाइन style.css फाइल को इससे जोड़ देगी -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- =======================================================
+         🖥️ स्टेज 1: द ग्लोबल साइबर गेटवे (शुरुआती स्क्रीन)
+         ======================================================= -->
+    <div class="stage-screen active-stage" id="stage1Gateway">
+        <div class="gateway-box">
+            <div class="cyber-shield-icon">⚡</div>
+            <h2>CYBERNETIC GATEWAY</h2>
+            <p>Authorized personnel only. Click below to initialize core infrastructure.</p>
+            <button type="button" class="action-btn-blue" onclick="goToStage2()">[ INITIALIZE SYSTEM BIOMETRICS ]</button>
+        </div>
+    </div>
+
+    <!-- =======================================================
+         🏫 स्टेज 2: द काशी आईटी वेलकम पोर्टल (कॉलेज स्क्रीन)
+         ======================================================= -->
+    <div class="stage-screen" id="stage2College" style="display: none;">
+        <div class="college-welcome-box">
+            <div class="college-photo-frame">
+                <img src="college.png" alt="Kashi IT Campus" class="college-img" onerror="this.src='https://unsplash.com';">
+            </div>
+            <h1>KASHI INSTITUTE OF TECHNOLOGY</h1>
+            <p class="location-tag">Varanasi - Corporate Education Ecosystem</p>
+            <button type="button" class="action-btn-green" onclick="goToStage3()">[ ENTER AI SCANNER TERMINAL ]</button>
+        </div>
+    </div>
+
+    <!-- =======================================================
+         📡 स्टेज 3: द एआई फेस-रिकग्निशन कंसोल (असली एनीमेशन स्कैनर)
+         ======================================================= -->
+    <div class="stage-screen" id="stage3Scanner" style="display: none;">
+        <div class="ai-console-box" id="mainConsoleBox">
+            <h2>AI FACIAL RECOGNITION TERMINAL</h2>
+            <p class="subtitle">Click on any profile below to run database verification audit</p>
+
+            <!-- 🕹️ ३ दोस्त + १ अनजान फोटो सिलेक्टर्स -->
+            <div class="profile-selector-panel">
+                <button class="user-btn" onclick="triggerAIScan('dost1.png', 'Bittu Kumar Verma', 'B.Tech CS 3rd Year', '112325809010', true)">🧑‍✈️ Bittu</button>
+                <button class="user-btn" onclick="triggerAIScan('dost2.png', 'Sourav Kumar', 'BBA 2nd Year', '112325809020', true)">🧑‍🦱 Sourav</button>
+                <button class="user-btn" onclick="triggerAIScan('dost3.png', 'Shivam Ojha', 'BCA 2nd Year', '112325809030', true)">👨‍💼 Shivam</button>
+                <button class="user-btn" onclick="triggerAIScan('vishal.png', 'vishal', 'Unknown', 'UNKNOWN', false)">� vishal</button>
+            </div>
+
+            <!-- लाइव स्कैनिंग विंडो (साइबर लेआउट के साथ) -->
+            <div class="scanner-display-area">
+                <!-- सीक्रेट डिजिटल साइबर ग्रिड एनीमेशन -->
+                <div class="cyber-grid-overlay" id="cyberGrid"></div>
+                
+                <div class="avatar-frame" id="avatarFrame">
+                    <!-- 🛡️ शुरुआत में फोटो पूरी तरह छुपी (opacity: 0) रहेगी भाई -->
+                    <img src="" alt="Target" id="targetImg" class="target-photo" style="opacity: 0;">
+                </div>
+                <div class="laser-line" id="laser"></div> <!-- कड़क चमकीली लेज़र लाइन -->
+            </div>
+
+            <!-- लाइव डेटाबेस Result रिपोर्ट -->
+            <div class="result-report-box" id="resultBox">
+                <h4 id="statusTitle" style="color: #eab308;">TERMINAL STATUS: ONLINE</h4>
+                <div class="data-logs" id="dataLogs">
+                    <p>Select a student profile from the panel above to begin biometric authentication...</p>
+                </div>
+            </div>
+
+            <button type="button" class="abort-btn" onclick="resetToGateway()">🚨 System Reset</button>
+        </div>
+    </div>
+
+    <!-- 🧠 जावास्क्रिप्ट का कड़क स्टेज स्विचिंग और एडवांस एनीमेशन लॉजिक -->
+    <script>
+    function goToStage2() {
+        document.getElementById('stage1Gateway').style.display = 'none';
+        const s2 = document.getElementById('stage2College');
+        s2.style.display = 'flex';
+        s2.classList.add('fade-in-animation');
+    }
+
+    function goToStage3() {
+        document.getElementById('stage2College').style.display = 'none';
+        const s3 = document.getElementById('stage3Scanner');
+        s3.style.display = 'block';
+        s3.classList.add('fade-in-animation');
+    }
+
+    function resetToGateway() {
+        document.getElementById('stage3Scanner').style.display = 'none';
+        document.getElementById('stage1Gateway').style.display = 'flex';
+        // रीसेट होने पर फोटो को वापस गायब कर देना भाई
+        const targetImg = document.getElementById('targetImg');
+        targetImg.style.opacity = '0';
+        targetImg.src = '';
+        document.getElementById('avatarFrame').style.borderColor = "#38bdf8";
+        document.getElementById('avatarFrame').style.boxShadow = "0 0 20px rgba(56, 189, 248, 0.3)";
+        document.getElementById('statusTitle').innerHTML = "TERMINAL STATUS: ONLINE";
+        document.getElementById('statusTitle').style.color = "#eab308";
+        document.getElementById('dataLogs').innerHTML = "<p>Select a student profile from the panel above to begin biometric authentication...</p>";
+    }
+
+    // 🔥 एडवांस एआई हैकर एनीमेशन और रीयल-टाइम डिटेल लोडिंग
+    function triggerAIScan(imageSrc, studentName, course, rollNo, isStudentOfKashi) {
+        const laser = document.getElementById('laser');
+        const targetImg = document.getElementById('targetImg');
+        const statusTitle = document.getElementById('statusTitle');
+        const dataLogs = document.getElementById('dataLogs');
+        const frame = document.getElementById('avatarFrame');
+        const consoleBox = document.getElementById('mainConsoleBox');
+        const cyberGrid = document.getElementById('cyberGrid');
+
+        // १. पूरे बॉक्स पर 3D ग्लिच और मैट्रिक्स ग्रिड एनीमेशन ऑन करना
+        consoleBox.classList.add('glitch-shake');
+        cyberGrid.classList.add('matrix-stream-active');
+        
+        // २. क्लिक करते ही फोटो को विज़िबल करना और सोर्स सेट करना
+        targetImg.style.opacity = '1';
+        targetImg.src = imageSrc;
+        
+        // ३. लेज़र लाइन रीसेट करके सुपर-फ़ास्ट चालू करना (यह अब अननोन पिक्चर पर भी कड़क दौड़ेगी!)
+        laser.style.animation = 'none';
+        setTimeout(() => { laser.style.animation = 'laserScan 1.2s ease-in-out infinite'; }, 10);
+        
+        frame.style.borderColor = "#38bdf8";
+        frame.style.boxShadow = "0 0 30px rgba(56, 189, 248, 0.7)";
+        frame.style.transform = "scale(1.05)";
+        
+        statusTitle.innerHTML = "⚡ DECRYPTING FACIAL BIOMETRICS...";
+        statusTitle.style.color = "#eab308";
+        statusTitle.classList.add('text-blink');
+        dataLogs.innerHTML = "<p class='matrix-text'>>>> Scanning security protocols... Searching KIT Database... Matrix Stream Active...</p>";
+
+        // ४. २ सेकंड का लाइव हैकर सर्चिंग टाइम
+        setTimeout(() => {
+            laser.style.animation = 'none'; // स्कैन खत्म होते ही लेज़र बंद
+            consoleBox.classList.remove('glitch-shake');
+            cyberGrid.classList.remove('matrix-stream-active');
+            statusTitle.classList.remove('text-blink');
+            frame.style.transform = "scale(1)";
+
+            if (isStudentOfKashi) {
+                // दोस्तों का ग्रिड: चमकीला हरा ग्लो मोड और 3D पॉप एनीमेशन
+                frame.style.borderColor = "#22c55e";
+                frame.style.boxShadow = "0 0 35px rgba(34, 197, 94, 0.8)";
+                statusTitle.innerHTML = "🔒 ACCESS GRANTED: STUDENT VERIFIED!";
+                statusTitle.style.color = "#22c55e";
+                dataLogs.innerHTML = `
+                    <div class="log-success-box">
+                        <p><strong>Name:</strong> ${studentName}</p>
+                        <p><strong>Roll No:</strong> ${rollNo}</p>
+                        <p><strong>Branch/Course:</strong> ${course}</p>
+                        <p><strong>Institution:</strong> Kashi Institute of Technology</p>
+                        <p class="verified-stamp">✓ 100% DATA MATCHED</p>
+                    </div>
+                `;
+            } else {
+                // 🚨 अननोन फोटो का फिक्स: लाल अलर्ट मोड अब पूरे एनीमेशन के बाद धमाके से खुलेगा!
+                frame.style.borderColor = "#ef4444";
+                frame.style.boxShadow = "0 0 35px rgba(239, 68, 68, 0.8)";
+                statusTitle.innerHTML = "❌ ACCESS DENIED: UNKNOWN THREAT!";
+                statusTitle.style.color = "#ef4444";
+                dataLogs.innerHTML = `
+                    <div class="log-fail-box">
+                        <p><strong>Identity Status:</strong> UNKNOWN INDIVIDUAL</p>
+                        <p><strong>Database Search:</strong> 0% RECORD MATCHED</p>
+                        <p class="error-stamp">🚨 SYSTEM SECURITY BREACH LOGGED</p>
+                    </div>
+                `;
+            }
+        }, 2000); // 2 सेकंड का सस्पेंस डिले
+    }
+    </script>
+
+</body>
+</html>
